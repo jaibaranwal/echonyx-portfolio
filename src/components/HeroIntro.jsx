@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import BrandMark from './BrandMark.jsx';
 import FrontendScene from './FrontendScene.jsx';
 import BackendScene from './BackendScene.jsx';
@@ -9,7 +10,7 @@ import { HoodedCharacter } from './HeroArtwork.jsx';
 import { siteConfig } from '../config/siteConfig.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin);
 
 /**
  * Section A — Pinned Scroll-Controlled Split-Screen Landing Hero.
@@ -36,20 +37,19 @@ export default function HeroIntro() {
           const { isPortrait } = context.conditions;
           const panelShift = isPortrait ? 100 : 62;
 
-          // Hide right-side wireframe strokes initially so emergence shows red left + dark base right
-          const strokePaths = gsap.utils.toArray('.char-stroke-draw');
-          strokePaths.forEach((path) => {
-            if (typeof path.getTotalLength === 'function') {
-              const len = path.getTotalLength();
-              gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-            }
-          });
+          // Hide right-side wireframe strokes initially using DrawSVGPlugin (no round-cap pinpricks)
+          gsap.set('.char-stroke-draw', { drawSVG: '0%' });
 
-          // Initial hidden states for center character and sequential captions
+          // Initial hidden states for center character, sequential captions, and identity strip
           gsap.set('.hero__character-wrap', { xPercent: -50, yPercent: 105 });
           gsap.set('.hero__cap-inner--pick', { yPercent: 115, opacity: 0 });
           gsap.set('.hero__cap-inner--hood', { yPercent: 115, opacity: 0 });
           gsap.set('.hero__cap-rule', { scaleX: 0, opacity: 0 });
+          gsap.set('.hero__identity', {
+            xPercent: -50,
+            clipPath: 'inset(0 100% 0 0)',
+            opacity: 0,
+          });
 
           // Independent idle terminal loops (decoupled from scroll)
           gsap.to('.terminal-cursor', {
@@ -126,11 +126,34 @@ export default function HeroIntro() {
             .to('.hero__cap-rule', { scaleX: 1, opacity: 1, duration: 0.05, ease: 'power2.out' }, 0.38)
             .to('.hero__cap-inner--pick', { yPercent: -115, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.50);
 
+          // 0.40 - 0.70: Progressive amber wireframe draw on right half of character
+          master
+            .to('.char-draw-ticks', { drawSVG: '100%', duration: 0.09, stagger: 0.004 }, 0.40)
+            .to('.char-draw-face', { drawSVG: '100%', duration: 0.11 }, 0.43)
+            .to('.char-draw-eye', { drawSVG: '100%', duration: 0.08 }, 0.45)
+            .to('.char-draw-scanlines', { drawSVG: '100%', duration: 0.18, stagger: 0.005 }, 0.46)
+            .to('.char-draw-hood', { drawSVG: '100%', duration: 0.13, stagger: 0.02 }, 0.50)
+            .to('.char-draw-bridge', { drawSVG: '100%', duration: 0.05 }, 0.54)
+            .to('.char-draw-shoulder', { drawSVG: '100%', duration: 0.12 }, 0.55)
+            .to('.char-draw-ribs', { drawSVG: '100%', duration: 0.10, stagger: 0.02 }, 0.58)
+            .to('.char-draw-drawstring', { drawSVG: '100%', duration: 0.09, stagger: 0.02 }, 0.60)
+            .to('.char-draw-emblem', { drawSVG: '100%', duration: 0.08, stagger: 0.015 }, 0.61)
+            .to('.char-draw-tech', { drawSVG: '100%', duration: 0.06 }, 0.64);
+
           // 0.55 - 0.73: Caption 2 enters into the same slot, holds, exits upward
           master
             .to('.hero__cap-inner--hood', { yPercent: 0, opacity: 1, duration: 0.05, ease: 'power2.out' }, 0.55)
             .to('.hero__cap-inner--hood', { yPercent: -115, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.69)
             .to('.hero__cap-rule', { scaleX: 0, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.69);
+
+          // 0.59 - 0.73: Identity strip reveals left-to-right across lower torso and persists
+          master
+            .to('.hero__identity', { opacity: 1, duration: 0.02 }, 0.59)
+            .to(
+              '.hero__identity',
+              { clipPath: 'inset(0 0% 0 0)', duration: 0.13, ease: 'power1.out' },
+              0.59
+            );
         }
       );
 
@@ -201,6 +224,16 @@ export default function HeroIntro() {
 
         <div className="hero__character-wrap">
           <HoodedCharacter standalone revealable />
+        </div>
+
+        <div className="hero__identity" aria-label="Developer identity">
+          <span>{siteConfig.owner.name}</span>
+          {siteConfig.owner.roles.map((role) => (
+            <React.Fragment key={role}>
+              <span className="hero__identity-dot" aria-hidden="true">·</span>
+              <span>{role}</span>
+            </React.Fragment>
+          ))}
         </div>
       </div>
 
