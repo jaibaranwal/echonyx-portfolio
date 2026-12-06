@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import GlobalChrome from './components/GlobalChrome.jsx';
 import HeroIntro from './components/HeroIntro.jsx';
+import StreetSection from './components/StreetSection.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
@@ -27,6 +28,7 @@ export default function App() {
       <GlobalChrome />
       <main>
         <HeroIntro />
+        <StreetSection />
         <ProjectCTA selectedMission={selectedMission} />
       </main>
       <ContactFooter selectedMission={selectedMission} />
