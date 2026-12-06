@@ -238,12 +238,33 @@ a {
   padding-right: clamp(12px, 2.5vw, 32px);
 }
 
+.hero__head-slot {
+  display: grid;
+  width: 100%;
+  margin-bottom: clamp(18px, 4vh, 42px);
+}
+
 .hero__panel-head {
-  margin: 0 0 clamp(18px, 4vh, 42px);
+  grid-area: 1 / 1;
+  margin: 0;
   font-size: clamp(1.35rem, 2.75vw, 2.65rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
   font-weight: 700;
+}
+
+.hero--reduced .hero__panel-head--open,
+.hero--reduced .hero__controls,
+.hero--reduced .hero__captions {
+  display: none;
+}
+
+.hero--reduced .hero__character-wrap {
+  transform: translateX(-50%);
+}
+
+.hero--reduced .hero__identity {
+  transform: translateX(-50%);
 }
 
 .hero__panel-head--left {
@@ -386,7 +407,7 @@ a {
 .hero__identity {
   position: absolute;
   left: 50%;
-  bottom: clamp(18px, 4.5svh, 44px);
+  bottom: clamp(12px, 2.8svh, 28px);
   z-index: 4;
   display: inline-flex;
   flex-wrap: nowrap;

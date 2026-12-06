@@ -40,7 +40,7 @@ export default function HeroIntro() {
           // Hide right-side wireframe strokes initially using DrawSVGPlugin (no round-cap pinpricks)
           gsap.set('.char-stroke-draw', { drawSVG: '0%' });
 
-          // Initial hidden states for center character, sequential captions, and identity strip
+          // Initial hidden states for center character, sequential captions, identity strip, and closing heads
           gsap.set('.hero__character-wrap', { xPercent: -50, yPercent: 105 });
           gsap.set('.hero__cap-inner--pick', { yPercent: 115, opacity: 0 });
           gsap.set('.hero__cap-inner--hood', { yPercent: 115, opacity: 0 });
@@ -50,6 +50,7 @@ export default function HeroIntro() {
             clipPath: 'inset(0 100% 0 0)',
             opacity: 0,
           });
+          gsap.set('.hero__panel-head--close', { y: 18, opacity: 0 });
 
           // Independent idle terminal loops (decoupled from scroll)
           gsap.to('.terminal-cursor', {
@@ -154,6 +155,16 @@ export default function HeroIntro() {
               { clipPath: 'inset(0 0% 0 0)', duration: 0.13, ease: 'power1.out' },
               0.59
             );
+
+          // 0.74 - 0.90: Split panels return inward around completed character & identity strip
+          master
+            .to('.hero__panel--light', { xPercent: 0, duration: 0.16, ease: 'power2.inOut' }, 0.74)
+            .to('.hero__panel--dark', { xPercent: 0, duration: 0.16, ease: 'power2.inOut' }, 0.74);
+
+          // 0.84 - 0.95: Final split headline ("HE BUILDS / BOTH SIDES.") and header return
+          master
+            .to('.hero__panel-head--close', { y: 0, opacity: 1, duration: 0.08, ease: 'power2.out' }, 0.84)
+            .to('.site-header', { yPercent: 0, opacity: 1, duration: 0.07, ease: 'power2.out' }, 0.88);
         }
       );
 
@@ -168,7 +179,12 @@ export default function HeroIntro() {
   };
 
   return (
-    <section className="hero" id="index" ref={root} aria-labelledby="hero-title">
+    <section
+      className={`hero ${prefersReducedMotion ? 'hero--reduced' : ''}`.trim()}
+      id="index"
+      ref={root}
+      aria-labelledby="hero-title"
+    >
       {/* Layer 0: Dark center stage backdrop (revealed as panels separate) */}
       <div className="hero__backdrop" aria-hidden="true">
         <div className="hero__glow" />
@@ -179,11 +195,23 @@ export default function HeroIntro() {
       <div className="hero__split-panels">
         <div className="hero__panel hero__panel--light">
           <div className="hero__panel-content hero__panel-content--left">
-            <h1 className="hero__panel-head hero__panel-head--open hero__panel-head--left" id="hero-title">
-              <span className="hero__line">EVERY</span>{' '}
-              <span className="hero__line hero__line--red">PRODUCT</span>
-              <span className="hero__rule hero__rule--left" aria-hidden="true" />
-            </h1>
+            <div className="hero__head-slot">
+              <h1
+                className="hero__panel-head hero__panel-head--open hero__panel-head--left"
+                id={prefersReducedMotion ? undefined : 'hero-title'}
+              >
+                <span className="hero__line">EVERY</span>{' '}
+                <span className="hero__line hero__line--red">PRODUCT</span>
+                <span className="hero__rule hero__rule--left" aria-hidden="true" />
+              </h1>
+              <p
+                className="hero__panel-head hero__panel-head--close hero__panel-head--left"
+                id={prefersReducedMotion ? 'hero-title' : undefined}
+              >
+                <span className="hero__line">HE BUILDS</span>
+                <span className="hero__rule hero__rule--left" aria-hidden="true" />
+              </p>
+            </div>
             <div className="hero__scene hero__scene--front">
               <FrontendScene />
             </div>
@@ -192,11 +220,18 @@ export default function HeroIntro() {
 
         <div className="hero__panel hero__panel--dark">
           <div className="hero__panel-content hero__panel-content--right">
-            <h2 className="hero__panel-head hero__panel-head--open hero__panel-head--right">
-              <span className="hero__line">HAS TWO</span>{' '}
-              <span className="hero__line hero__line--amber">SIDES...</span>
-              <span className="hero__rule hero__rule--right" aria-hidden="true" />
-            </h2>
+            <div className="hero__head-slot">
+              <h2 className="hero__panel-head hero__panel-head--open hero__panel-head--right">
+                <span className="hero__line">HAS TWO</span>{' '}
+                <span className="hero__line hero__line--amber">SIDES...</span>
+                <span className="hero__rule hero__rule--right" aria-hidden="true" />
+              </h2>
+              <p className="hero__panel-head hero__panel-head--close hero__panel-head--right">
+                <span className="hero__line hero__line--amber">BOTH</span>{' '}
+                <span className="hero__line">SIDES.</span>
+                <span className="hero__rule hero__rule--right" aria-hidden="true" />
+              </p>
+            </div>
             <div className="hero__scene hero__scene--back">
               <BackendScene />
             </div>
