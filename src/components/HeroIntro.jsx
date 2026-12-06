@@ -1,18 +1,20 @@
 import React, { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrandMark from './BrandMark.jsx';
 import FrontendScene from './FrontendScene.jsx';
 import BackendScene from './BackendScene.jsx';
 import { siteConfig } from '../config/siteConfig.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * Section A — Split-Screen Landing Hero.
+ * Section A — Pinned Scroll-Controlled Split-Screen Landing Hero.
  * Left: Warm cream (#F1EEE6) / Frontend craft.
  * Right: Deep charcoal (#101114) / Backend engineering.
+ * Center: Dark radial-glow stage revealed as panels part.
  */
 export default function HeroIntro() {
   const root = useRef(null);
@@ -24,50 +26,102 @@ export default function HeroIntro() {
 
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Independent terminal caret blink + status pulse
-        gsap.to('.terminal-cursor', {
-          opacity: 0,
-          duration: 0.55,
-          repeat: -1,
-          yoyo: true,
-          ease: 'steps(1)',
-        });
+      mm.add(
+        {
+          isDesktop: '(min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)',
+          isPortrait: '(max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)',
+        },
+        (context) => {
+          const { isPortrait } = context.conditions;
+          const panelShift = isPortrait ? 100 : 62;
 
-        gsap.to('.server-led--pulse', {
-          opacity: 0.35,
-          duration: 0.9,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-
-        // Subtle stepped typing reveal on final terminal output
-        gsap.fromTo(
-          '.terminal-typed-output',
-          { opacity: 0.25 },
-          {
-            opacity: 1,
-            duration: 1.4,
+          // Independent idle terminal loops (decoupled from scroll)
+          gsap.to('.terminal-cursor', {
+            opacity: 0,
+            duration: 0.55,
             repeat: -1,
             yoyo: true,
-            repeatDelay: 1.2,
-            ease: 'steps(4)',
-          }
-        );
-      });
+            ease: 'steps(1)',
+          });
+
+          gsap.to('.server-led--pulse', {
+            opacity: 0.35,
+            duration: 0.9,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
+
+          gsap.fromTo(
+            '.terminal-typed-output',
+            { opacity: 0.25 },
+            {
+              opacity: 1,
+              duration: 1.4,
+              repeat: -1,
+              yoyo: true,
+              repeatDelay: 1.2,
+              ease: 'steps(4)',
+            }
+          );
+
+          // Master pinned scroll timeline (normalized 0.00 -> 1.00)
+          const master = gsap.timeline({
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top top',
+              end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+              pin: true,
+              scrub: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+            defaults: { ease: 'none' },
+          });
+
+          // Ensure timeline spans 0.00 -> 1.00 full scroll range
+          master.to({}, { duration: 1 }, 0);
+
+          // Top red scroll progress line
+          master.to('.hero-progress', { scaleX: 1, duration: 1, ease: 'none' }, 0);
+
+          // 0.02 - 0.18: Opening UI and titles exit cleanly
+          master
+            .to('.hero__scroll-pill', { y: 16, opacity: 0, duration: 0.06, ease: 'power1.in' }, 0.02)
+            .to('.site-header', { yPercent: -110, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.03)
+            .to('.vs-badge', { scale: 0.84, opacity: 0, duration: 0.09, ease: 'power2.in' }, 0.06)
+            .to('.hero__panel-head--open', { y: -24, opacity: 0, duration: 0.09, ease: 'power2.in' }, 0.09);
+
+          // 0.18 - 0.42: Frontend & Backend panels part in opposite directions
+          master
+            .to('.hero__panel--light', { xPercent: -panelShift, duration: 0.24, ease: 'power2.inOut' }, 0.18)
+            .to('.hero__panel--dark', { xPercent: panelShift, duration: 0.24, ease: 'power2.inOut' }, 0.18);
+        }
+      );
 
       return () => mm.revert();
     },
     { scope: root, dependencies: [prefersReducedMotion] }
   );
 
+  const handleScrollDown = () => {
+    const target = Math.round(window.innerHeight * 0.9);
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  };
+
   return (
     <section className="hero" id="index" ref={root} aria-labelledby="hero-title">
+      {/* Layer 0: Dark center stage backdrop (revealed as panels separate) */}
+      <div className="hero__backdrop" aria-hidden="true">
+        <div className="hero__glow" />
+        <div className="hero__dots" />
+      </div>
+
+      {/* Layer 1: Independent Left & Right Split Panels */}
       <div className="hero__split-panels">
         <div className="hero__panel hero__panel--light">
           <div className="hero__panel-content hero__panel-content--left">
-            <h1 className="hero__panel-head hero__panel-head--left" id="hero-title">
+            <h1 className="hero__panel-head hero__panel-head--open hero__panel-head--left" id="hero-title">
               <span className="hero__line">EVERY</span>{' '}
               <span className="hero__line hero__line--red">PRODUCT</span>
               <span className="hero__rule hero__rule--left" aria-hidden="true" />
@@ -80,7 +134,7 @@ export default function HeroIntro() {
 
         <div className="hero__panel hero__panel--dark">
           <div className="hero__panel-content hero__panel-content--right">
-            <h2 className="hero__panel-head hero__panel-head--right">
+            <h2 className="hero__panel-head hero__panel-head--open hero__panel-head--right">
               <span className="hero__line">HAS TWO</span>{' '}
               <span className="hero__line hero__line--amber">SIDES...</span>
               <span className="hero__rule hero__rule--right" aria-hidden="true" />
@@ -91,6 +145,12 @@ export default function HeroIntro() {
           </div>
         </div>
       </div>
+
+      {/* Layer 2: Central Stage Container (Character, Captions, Identity Strip) */}
+      <div className="hero__center-stage" aria-live="polite" />
+
+      {/* Layer 3: Top Progress Bar, Header, and Initial Seam Controls */}
+      <div className="hero-progress" aria-hidden="true" />
 
       <header className="site-header">
         <BrandMark />
@@ -121,10 +181,10 @@ export default function HeroIntro() {
           <span className="vs-badge__side vs-badge__side--back">BACK</span>
         </div>
 
-        <a className="hero__scroll-pill" href="#hood-reveal">
+        <button className="hero__scroll-pill" type="button" onClick={handleScrollDown}>
           <span>SCROLL DOWN</span>
           <span className="hero__scroll-arrow" aria-hidden="true">↓</span>
-        </a>
+        </button>
       </div>
     </section>
   );

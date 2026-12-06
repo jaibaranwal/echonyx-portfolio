@@ -1,6 +1,5 @@
 import React from 'react';
 import HeroIntro from './components/HeroIntro.jsx';
-import HoodReveal from './components/HoodReveal.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
@@ -12,7 +11,6 @@ export default function App() {
       </a>
       <main>
         <HeroIntro />
-        <HoodReveal />
         <ProjectCTA />
       </main>
       <ContactFooter />
