@@ -3,7 +3,8 @@
  * Configurable deployment / verification placeholders remain empty until supplied.
  */
 
-export const NEON_DRIFT_DEMO_URL = '';
+export const NEON_DRIFT_DEMO_URL = 'https://neon-drift-two-chi.vercel.app/';
+export const AMAZON_CLONE_DEMO_URL = 'https://amazon-clone-three-blush.vercel.app/';
 export const RESUME_URL = '';
 export const CURRENT_CGPA = '';
 
@@ -133,9 +134,9 @@ export const siteConfig = {
       description:
         'React-based e-commerce frontend featuring product listings, categories, deals, product details, cart management, login, order screens and demo checkout.',
       stack: ['React', 'JavaScript', 'CSS', 'State Management', 'Frontend UI'],
-      liveUrl: '',
+      liveUrl: AMAZON_CLONE_DEMO_URL,
       repoUrl: 'https://github.com/jaibaranwal/AMAZON-CLONE',
-      primaryLabel: 'VIEW REPOSITORY',
+      primaryLabel: 'LIVE DEMO',
       previewKind: 'commerce',
       previewNote: 'Frontend UI build — demo checkout only, no live payment backend',
     },
