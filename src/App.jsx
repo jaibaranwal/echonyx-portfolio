@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import GlobalChrome from './components/GlobalChrome.jsx';
 import HeroIntro from './components/HeroIntro.jsx';
 import StreetSection from './components/StreetSection.jsx';
+import FactorySection from './components/FactorySection.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
@@ -29,6 +30,7 @@ export default function App() {
       <main>
         <HeroIntro />
         <StreetSection />
+        <FactorySection />
         <ProjectCTA selectedMission={selectedMission} />
       </main>
       <ContactFooter selectedMission={selectedMission} />
