@@ -27,7 +27,7 @@ export default function ContactFooter({ selectedMission = null }) {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.footer__bridge, .footer__col, .footer__bottom', {
+        gsap.from('.footer__col, .footer__bottom', {
           y: 18,
           opacity: 0,
           duration: 0.55,
@@ -48,14 +48,6 @@ export default function ContactFooter({ selectedMission = null }) {
 
   return (
     <footer className="site-footer" id="contact" ref={root} aria-label="Contact and footer">
-      <div className="footer__bridge-wrap">
-        <a className="footer__bridge" href={emailHref}>
-          {missionTitle
-            ? `EMAIL JAI — ${missionTitle} ↗`
-            : `${siteConfig.contact.email} ↗`}
-        </a>
-      </div>
-
       <div className="footer__inner">
         <div className="footer__top">
           <div className="footer__col footer__brand">
