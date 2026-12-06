@@ -356,10 +356,13 @@ export const siteConfig = {
 export function getPrimaryContactHref(missionTitle = '') {
   const email = siteConfig.contact.email?.trim();
   if (!email) return siteConfig.social.linkedin;
-  if (!missionTitle) return `mailto:${email}`;
-  const subject = encodeURIComponent(`ECHONYX Mission — ${missionTitle}`);
+  const subject = encodeURIComponent(
+    missionTitle ? `ECHONYX Mission — ${missionTitle}` : 'Project Inquiry — Jai Baranwal'
+  );
   const body = encodeURIComponent(
-    `Hi Jai,\n\nI'd like to discuss a ${missionTitle} project.\n\nProject overview:\n`
+    missionTitle
+      ? `Hi Jai,\n\nI'd like to discuss a ${missionTitle} project.\n\nProject overview:\n`
+      : `Hi Jai,\n\nI'd like to discuss a project with you.\n\nProject overview:\n`
   );
   return `mailto:${email}?subject=${subject}&body=${body}`;
 }

@@ -47,7 +47,7 @@ export default function MissionSelector({ onChooseMission }) {
     if (onChooseMission) {
       onChooseMission(activeMission);
     }
-    scrollToSection('contact');
+    scrollToSection('both-sides');
   };
 
   return (
