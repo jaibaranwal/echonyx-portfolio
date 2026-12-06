@@ -3,12 +3,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrandMark from './BrandMark.jsx';
 import { siteConfig } from '../config/siteConfig.js';
 
-function getSectionTrigger(id) {
-  return ScrollTrigger.getAll().find((t) => t.trigger && t.trigger.id === id);
+function getPinnedSectionTrigger(id) {
+  return ScrollTrigger.getAll().find((t) => Boolean(t.vars?.pin) && t.trigger && t.trigger.id === id);
 }
 
 /**
- * Smoothly scrolls to a section ID, accounting for GSAP ScrollTrigger pin spacers.
+ * Smoothly scrolls to a section ID, accounting for pinned GSAP ScrollTrigger spacers.
  */
 export function scrollToSection(id) {
   if (typeof window === 'undefined') return;
@@ -17,7 +17,7 @@ export function scrollToSection(id) {
     return;
   }
 
-  const trigger = getSectionTrigger(id);
+  const trigger = getPinnedSectionTrigger(id);
   if (trigger) {
     window.scrollTo({ top: trigger.start, behavior: 'smooth' });
     return;
@@ -47,7 +47,7 @@ export default function GlobalChrome() {
       const y = window.scrollY;
       setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
 
-      const heroTrigger = getSectionTrigger('index');
+      const heroTrigger = getPinnedSectionTrigger('index');
       const heroEnd = heroTrigger ? heroTrigger.end : window.innerHeight * 3.1;
       setPastHero(y >= heroEnd - 48);
 

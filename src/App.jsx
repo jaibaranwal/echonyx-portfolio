@@ -5,6 +5,7 @@ import HeroIntro from './components/HeroIntro.jsx';
 import StreetSection from './components/StreetSection.jsx';
 import FactorySection from './components/FactorySection.jsx';
 import UnderTheHoodSection from './components/UnderTheHoodSection.jsx';
+import MissionSelector from './components/MissionSelector.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
@@ -33,6 +34,7 @@ export default function App() {
         <StreetSection />
         <FactorySection />
         <UnderTheHoodSection />
+        <MissionSelector onChooseMission={setSelectedMission} />
         <ProjectCTA selectedMission={selectedMission} />
       </main>
       <ContactFooter selectedMission={selectedMission} />

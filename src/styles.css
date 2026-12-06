@@ -1124,10 +1124,10 @@ a {
 .global-header.is-split {
   background: linear-gradient(
     90deg,
-    rgba(241, 238, 230, 0.9) 0%,
-    rgba(241, 238, 230, 0.72) 48%,
-    rgba(16, 17, 20, 0.72) 52%,
-    rgba(16, 17, 20, 0.9) 100%
+    rgba(241, 238, 230, 0.92) 0%,
+    rgba(241, 238, 230, 0.92) 50%,
+    rgba(16, 17, 20, 0.92) 50%,
+    rgba(16, 17, 20, 0.92) 100%
   );
 }
 
@@ -3045,5 +3045,327 @@ a {
   .player__edu,
   .player__stats {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .player__edu,
+  .player__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SECTION 05 — CHOOSE YOUR MISSION (50/50 INTERACTIVE SELECTOR)
+   ========================================================================== */
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  border-top: 1px solid rgba(241, 238, 230, 0.08);
+}
+
+.board__half--front {
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 10vh, 112px) clamp(20px, 4.2vw, 64px);
+}
+
+.board__left-inner {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+.board__kicker {
+  margin: 0 0 10px;
+  color: var(--red);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.2em;
+}
+
+.board__heading {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+
+.board__heading-red {
+  color: var(--red);
+}
+
+.board__helper {
+  margin: 14px 0 clamp(24px, 4vh, 40px);
+  max-width: 430px;
+  color: var(--muted-light);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.board__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(16, 17, 20, 0.14);
+}
+
+.board__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 6px 16px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(16, 17, 20, 0.14);
+  background: transparent;
+  color: var(--muted-light);
+  text-align: left;
+  cursor: pointer;
+  transition: padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.board__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 4px;
+  background: var(--red);
+  transform: scaleY(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board__item:hover {
+  color: #3D3933;
+}
+
+.board__item.is-active {
+  padding-left: 16px;
+  color: var(--ink);
+}
+
+.board__item.is-active::before {
+  transform: scaleY(1);
+}
+
+.board__number {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.14em;
+  color: inherit;
+}
+
+.board__item.is-active .board__number {
+  color: var(--red);
+}
+
+.board__item-title {
+  font-size: clamp(1rem, 1.55vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.board__arrow {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--red);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board__item.is-active .board__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Right Charcoal Panel */
+.board__half--back {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 10vh, 112px) clamp(20px, 4.2vw, 64px);
+}
+
+.board__screen {
+  width: 100%;
+  max-width: 560px;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.board__screen-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.board__selected-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.board__hex {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 42px;
+}
+
+.board__hex svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board__hex span {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font: 600 11px var(--mono);
+}
+
+.board__selected-label {
+  color: var(--amber);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.18em;
+}
+
+.board__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 3.35rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.board__desc {
+  margin: 0;
+  color: rgba(241, 238, 230, 0.8);
+  font-size: clamp(14.5px, 1.25vw, 17px);
+  line-height: 1.5;
+}
+
+.board__subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board__sublabel {
+  color: var(--muted-dark);
+  font: 500 10px var(--mono);
+  letter-spacing: 0.18em;
+}
+
+.board__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board__tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(29, 36, 46, 0.85);
+  border: 1px solid rgba(241, 238, 230, 0.16);
+  color: var(--paper);
+  font: 500 11px var(--mono);
+}
+
+.board__shops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.board__shop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #171B22;
+  border: 1px solid rgba(241, 238, 230, 0.12);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.board__shop-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.board__shop-num {
+  color: var(--red);
+  font: 600 9.5px var(--mono);
+}
+
+.board__shop-name {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.board__shop-status {
+  color: var(--muted-dark);
+  font: 500 8.5px var(--mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board__cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  width: fit-content;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: 600 11.5px var(--mono);
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.board__cta:hover {
+  transform: translateY(-2px);
+  background: var(--red-hover);
+}
+
+@media (max-width: 860px) {
+  .board {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .board__left-inner,
+  .board__screen {
+    max-width: none;
+    margin-left: 0;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .board__shops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
