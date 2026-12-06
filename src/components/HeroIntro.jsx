@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrandMark from './BrandMark.jsx';
 import FrontendScene from './FrontendScene.jsx';
 import BackendScene from './BackendScene.jsx';
+import { HoodedCharacter } from './HeroArtwork.jsx';
 import { siteConfig } from '../config/siteConfig.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
@@ -34,6 +35,21 @@ export default function HeroIntro() {
         (context) => {
           const { isPortrait } = context.conditions;
           const panelShift = isPortrait ? 100 : 62;
+
+          // Hide right-side wireframe strokes initially so emergence shows red left + dark base right
+          const strokePaths = gsap.utils.toArray('.char-stroke-draw');
+          strokePaths.forEach((path) => {
+            if (typeof path.getTotalLength === 'function') {
+              const len = path.getTotalLength();
+              gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+            }
+          });
+
+          // Initial hidden states for center character and sequential captions
+          gsap.set('.hero__character-wrap', { xPercent: -50, yPercent: 105 });
+          gsap.set('.hero__cap-inner--pick', { yPercent: 115, opacity: 0 });
+          gsap.set('.hero__cap-inner--hood', { yPercent: 115, opacity: 0 });
+          gsap.set('.hero__cap-rule', { scaleX: 0, opacity: 0 });
 
           // Independent idle terminal loops (decoupled from scroll)
           gsap.to('.terminal-cursor', {
@@ -96,6 +112,25 @@ export default function HeroIntro() {
           master
             .to('.hero__panel--light', { xPercent: -panelShift, duration: 0.24, ease: 'power2.inOut' }, 0.18)
             .to('.hero__panel--dark', { xPercent: panelShift, duration: 0.24, ease: 'power2.inOut' }, 0.18);
+
+          // 0.24 - 0.46: Hooded character rises from below viewport into the center seam
+          master.to(
+            '.hero__character-wrap',
+            { yPercent: 0, duration: 0.22, ease: 'power2.out' },
+            0.24
+          );
+
+          // 0.38 - 0.54: Caption 1 enters from below through clip mask, holds, exits upward
+          master
+            .to('.hero__cap-inner--pick', { yPercent: 0, opacity: 1, duration: 0.05, ease: 'power2.out' }, 0.38)
+            .to('.hero__cap-rule', { scaleX: 1, opacity: 1, duration: 0.05, ease: 'power2.out' }, 0.38)
+            .to('.hero__cap-inner--pick', { yPercent: -115, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.50);
+
+          // 0.55 - 0.73: Caption 2 enters into the same slot, holds, exits upward
+          master
+            .to('.hero__cap-inner--hood', { yPercent: 0, opacity: 1, duration: 0.05, ease: 'power2.out' }, 0.55)
+            .to('.hero__cap-inner--hood', { yPercent: -115, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.69)
+            .to('.hero__cap-rule', { scaleX: 0, opacity: 0, duration: 0.04, ease: 'power2.in' }, 0.69);
         }
       );
 
@@ -146,8 +181,28 @@ export default function HeroIntro() {
         </div>
       </div>
 
-      {/* Layer 2: Central Stage Container (Character, Captions, Identity Strip) */}
-      <div className="hero__center-stage" aria-live="polite" />
+      {/* Layer 2: Central Stage Container (Character, Sequential Captions, Identity Strip) */}
+      <div className="hero__center-stage">
+        <div className="hero__captions" aria-live="polite">
+          <div className="hero__cap-slot">
+            <div className="hero__cap-mask">
+              <h2 className="hero__cap-inner hero__cap-inner--pick">
+                MOST DEVELOPERS <span className="hero__cap-amber">PICK A SIDE.</span>
+              </h2>
+            </div>
+            <div className="hero__cap-mask">
+              <h2 className="hero__cap-inner hero__cap-inner--hood">
+                THIS ONE PULLED UP <span className="hero__cap-amber">HIS HOOD.</span>
+              </h2>
+            </div>
+          </div>
+          <div className="hero__cap-rule" aria-hidden="true" />
+        </div>
+
+        <div className="hero__character-wrap">
+          <HoodedCharacter standalone revealable />
+        </div>
+      </div>
 
       {/* Layer 3: Top Progress Bar, Header, and Initial Seam Controls */}
       <div className="hero-progress" aria-hidden="true" />

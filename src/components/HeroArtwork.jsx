@@ -9,7 +9,9 @@ export function HoodedCharacter({
   standalone = false,
   className = '',
   showAura = false,
+  revealable = false,
 }) {
+  const strokeCls = (name) => (revealable ? `char-stroke-draw ${name}` : name);
   const inner = (
     <g className="hood-character">
       {showAura && (
@@ -22,13 +24,13 @@ export function HoodedCharacter({
           strokeLinejoin="round"
           opacity="0.55"
         >
-          <circle cx="150" cy="155" r="136" className="char-stroke-draw char-draw-aura" />
-          <path d="M18 155h34M248 155h34M150 6v22" className="char-stroke-draw char-draw-aura" />
-          <path d="M44 62l22 18M256 62l-22 18M44 268l22-18M256 268l-22-18" className="char-stroke-draw char-draw-aura" />
+          <circle cx="150" cy="155" r="136" className={strokeCls('char-draw-aura')} />
+          <path d="M18 155h34M248 155h34M150 6v22" className={strokeCls('char-draw-aura')} />
+          <path d="M44 62l22 18M256 62l-22 18M44 268l22-18M256 268l-22-18" className={strokeCls('char-draw-aura')} />
         </g>
       )}
 
-      {/* Technical tick marks radiating from center seam (visible in Hood Reveal) */}
+      {/* Technical tick marks radiating from center seam */}
       <g
         className="char-ticks"
         fill="none"
@@ -37,7 +39,7 @@ export function HoodedCharacter({
         strokeLinecap="round"
         opacity="0.7"
       >
-        <path d="M150 48h16M150 74h22M150 100h14M150 152h14M150 178h20M150 226h18" className="char-stroke-draw char-draw-ticks" />
+        <path d="M150 48h16M150 74h22M150 100h14M150 152h14M150 178h20M150 226h18" className={strokeCls('char-draw-ticks')} />
       </g>
 
       {/* Torso / Shoulders */}
@@ -64,7 +66,7 @@ export function HoodedCharacter({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="char-stroke-draw char-draw-shoulder"
+          className={strokeCls('char-draw-shoulder')}
         />
         {/* Technical wireframe ribs on right shoulder */}
         <g
@@ -75,7 +77,7 @@ export function HoodedCharacter({
           strokeLinejoin="round"
           opacity="0.6"
         >
-          <path d="M168 226h46M168 252h62M168 278h72M192 210v112" className="char-stroke-draw char-draw-shoulder" />
+          <path d="M168 226h46M168 252h62M168 278h72M192 210v112" className={strokeCls('char-draw-shoulder')} />
         </g>
       </g>
 
@@ -98,7 +100,7 @@ export function HoodedCharacter({
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="char-stroke-draw char-draw-hood"
+          className={strokeCls('char-draw-hood')}
         />
         {/* Subtle hood ridge */}
         <path
@@ -116,7 +118,7 @@ export function HoodedCharacter({
           strokeWidth="1.4"
           strokeLinecap="round"
           opacity="0.55"
-          className="char-stroke-draw char-draw-hood"
+          className={strokeCls('char-draw-hood')}
         />
       </g>
 
@@ -138,7 +140,7 @@ export function HoodedCharacter({
           strokeLinecap="round"
           strokeLinejoin="round"
           opacity="0.88"
-          className="char-stroke-draw char-draw-face"
+          className={strokeCls('char-draw-face')}
         />
         {/* Minimal rectangular eye details */}
         <rect x="115" y="118" width="21" height="7" rx="2" fill="#F1EEE6" className="char-eye-left" />
@@ -153,7 +155,7 @@ export function HoodedCharacter({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="char-stroke-draw char-draw-eye"
+          className={strokeCls('char-draw-eye')}
         />
       </g>
 
@@ -174,7 +176,7 @@ export function HoodedCharacter({
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="char-stroke-draw char-draw-drawstring"
+          className={strokeCls('char-draw-drawstring')}
         />
         {/* Left drawstring */}
         <path d="M132 204 L129 266" stroke="#F1EEE6" strokeWidth="3.2" strokeLinecap="round" />
@@ -186,7 +188,7 @@ export function HoodedCharacter({
           stroke="#FFB23E"
           strokeWidth="2.8"
           strokeLinecap="round"
-          className="char-stroke-draw char-draw-drawstring"
+          className={strokeCls('char-draw-drawstring')}
         />
         <rect
           x="168.5"
@@ -197,7 +199,7 @@ export function HoodedCharacter({
           fill="none"
           stroke="#FFB23E"
           strokeWidth="1.6"
-          className="char-stroke-draw char-draw-drawstring"
+          className={strokeCls('char-draw-drawstring')}
         />
       </g>
 
@@ -218,6 +220,7 @@ export function HoodedCharacter({
           fill="#101114"
           stroke="#FFB23E"
           strokeWidth="1.6"
+          className={strokeCls('char-draw-emblem')}
         />
         <circle cx="150" cy="245" r="2.5" fill="#ED2118" />
       </g>
