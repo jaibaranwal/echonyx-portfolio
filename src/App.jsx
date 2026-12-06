@@ -1,19 +1,35 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import GlobalChrome from './components/GlobalChrome.jsx';
 import HeroIntro from './components/HeroIntro.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
 export default function App() {
+  const [selectedMission, setSelectedMission] = useState(null);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || !document.fonts?.ready) return undefined;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active) ScrollTrigger.refresh();
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="page-shell">
       <a className="skip-link" href="#hero-title">
         Skip to content
       </a>
+      <GlobalChrome />
       <main>
         <HeroIntro />
-        <ProjectCTA />
+        <ProjectCTA selectedMission={selectedMission} />
       </main>
-      <ContactFooter />
+      <ContactFooter selectedMission={selectedMission} />
     </div>
   );
 }
