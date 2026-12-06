@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,6 +21,18 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin);
 export default function HeroIntro() {
   const root = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const [isPortraitView, setIsPortraitView] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-aspect-ratio: 1/1)');
+    const onChange = (event) => setIsPortraitView(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useGSAP(
     () => {
@@ -213,7 +225,7 @@ export default function HeroIntro() {
               </p>
             </div>
             <div className="hero__scene hero__scene--front">
-              <FrontendScene />
+              <FrontendScene preserveAspectRatio={isPortraitView ? 'xMaxYMid slice' : 'xMaxYMid meet'} />
             </div>
           </div>
         </div>
@@ -233,7 +245,7 @@ export default function HeroIntro() {
               </p>
             </div>
             <div className="hero__scene hero__scene--back">
-              <BackendScene />
+              <BackendScene preserveAspectRatio={isPortraitView ? 'xMinYMid slice' : 'xMinYMid meet'} />
             </div>
           </div>
         </div>
