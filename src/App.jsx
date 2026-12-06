@@ -4,6 +4,7 @@ import GlobalChrome from './components/GlobalChrome.jsx';
 import HeroIntro from './components/HeroIntro.jsx';
 import StreetSection from './components/StreetSection.jsx';
 import FactorySection from './components/FactorySection.jsx';
+import UnderTheHoodSection from './components/UnderTheHoodSection.jsx';
 import ProjectCTA from './components/ProjectCTA.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 
@@ -31,6 +32,7 @@ export default function App() {
         <HeroIntro />
         <StreetSection />
         <FactorySection />
+        <UnderTheHoodSection />
         <ProjectCTA selectedMission={selectedMission} />
       </main>
       <ContactFooter selectedMission={selectedMission} />

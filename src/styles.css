@@ -2742,3 +2742,308 @@ a {
     display: none;
   }
 }
+
+/* ==========================================================================
+   SECTION 04 — UNDER THE HOOD (PERSONAL PROFILE)
+   ========================================================================== */
+.player {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(68px, 8.5vh, 96px) clamp(18px, 4vw, 56px);
+  border-top: 1px solid rgba(241, 238, 230, 0.08);
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(98, 108, 125, 0.28) 1px, transparent 1.6px),
+    radial-gradient(circle at 76% 64%, rgba(255, 178, 62, 0.2) 1px, transparent 1.6px);
+  background-size: 140px 140px, 210px 210px;
+}
+
+.player__container {
+  max-width: 1220px;
+  margin-inline: auto;
+}
+
+.player__head {
+  margin-bottom: clamp(20px, 3vh, 36px);
+}
+
+.player__kicker {
+  margin: 0 0 10px;
+  color: var(--amber);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.2em;
+}
+
+.player__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.6vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.player__title-amber {
+  color: var(--amber);
+}
+
+.player__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.player__stage {
+  position: relative;
+  min-height: clamp(320px, 52vh, 520px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 32px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 178, 62, 0.08) 0%, rgba(16, 17, 20, 0.4) 68%, transparent 100%);
+}
+
+.player__light {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 92%;
+  background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(241, 238, 230, 0.08) 14deg, rgba(255, 178, 62, 0.1) 20deg, transparent 34deg);
+  pointer-events: none;
+}
+
+.player__reticle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 28px;
+  height: 28px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.player__reticle span {
+  position: absolute;
+  background: var(--amber);
+}
+
+.player__reticle span:first-child {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.player__reticle span:last-child {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.player__figure {
+  position: relative;
+  z-index: 2;
+  width: min(350px, 78%);
+}
+
+/* PLAYER 1 Cream Dossier Card */
+.player__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.8vw, 32px) clamp(18px, 2.2vw, 24px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.72);
+}
+
+.player__card-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 12px, #C2160A 12px 24px);
+}
+
+.player__card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(16, 17, 20, 0.14);
+}
+
+.player__badge {
+  padding: 4px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.16em;
+}
+
+.player__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-light);
+  font: 500 10px var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.player__identity {
+  padding-block: 12px 10px;
+}
+
+.player__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.player__role {
+  margin: 5px 0 3px;
+  color: var(--red);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.player__location {
+  margin: 0;
+  color: var(--muted-light);
+  font: 500 11px var(--mono);
+}
+
+.player__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 12px;
+}
+
+.player__bio p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #292622;
+}
+
+.player__edu {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: var(--paper-2);
+  border: 1px solid rgba(16, 17, 20, 0.12);
+  border-radius: 8px;
+}
+
+.player__edu-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+}
+
+.player__edu-label {
+  color: var(--muted-light);
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.16em;
+}
+
+.player__cgpa {
+  color: var(--red);
+  font: 600 11px var(--mono);
+}
+
+.player__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 14px;
+  background: rgba(16, 17, 20, 0.14);
+  border: 1px solid rgba(16, 17, 20, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.player__stat {
+  background: var(--paper);
+  padding: 9px 12px;
+}
+
+.player__stat dt {
+  color: var(--muted-light);
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.player__stat dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.player__meter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player__meter-side {
+  font: 600 10px var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--red);
+}
+
+.player__meter-side--back {
+  color: var(--ink);
+}
+
+.player__meter {
+  position: relative;
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red) 0%, var(--red) 49%, var(--ink) 51%, var(--ink) 100%);
+}
+
+.player__meter-hex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background: var(--red);
+  border: 2px solid var(--paper);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+@media (max-width: 860px) {
+  .player__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player__stage {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .player__edu,
+  .player__stats {
+    grid-template-columns: 1fr;
+  }
+}
