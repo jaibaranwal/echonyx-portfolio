@@ -674,28 +674,27 @@ a {
 
 .cta__title {
   margin: 0;
-  font-size: clamp(2.4rem, 7.6vw, 6.2rem);
-  line-height: 0.9;
+  font-size: clamp(1.7rem, 6.5vw, 6.2rem);
+  line-height: 0.92;
   letter-spacing: -0.055em;
   font-weight: 700;
 }
 
 .cta__title-line {
   display: block;
+  white-space: nowrap;
 }
 
-.cta__title-line--split {
+.cta__word-left {
+  color: var(--ink);
+}
+
+.cta__word-right {
   color: var(--paper);
-  mix-blend-mode: difference;
 }
 
 .cta__title-line--build {
   margin-top: 8px;
-}
-
-.cta__word-split {
-  color: var(--paper);
-  mix-blend-mode: difference;
 }
 
 .cta__title-line--build em {

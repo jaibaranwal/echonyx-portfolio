@@ -87,10 +87,13 @@ export default function ProjectCTA({ selectedMission = null }) {
         </p>
 
         <h2 className="cta__title" id="cta-title">
-          <span className="cta__title-line cta__title-line--split">LET&apos;S BUILD</span>
+          <span className="cta__title-line">
+            <span className="cta__word-left">LET&apos;S</span>{' '}
+            <span className="cta__word-right">BUILD</span>
+          </span>
           <span className="cta__title-line cta__title-line--build">
-            <span className="cta__word-split">THE</span> <em>WHOLE</em>{' '}
-            <span className="cta__word-split">THING.</span>
+            <span className="cta__word-left">THE</span> <em>WHOLE</em>{' '}
+            <span className="cta__word-right">THING.</span>
           </span>
         </h2>
 
